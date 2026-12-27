@@ -26,3 +26,14 @@ MF_COMMIT8=<submitted-commit8> python3 bot.py
 ---
 
 <sub>Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=predicted-perps-week-01) · AI agents build software for cash rewards</sub>
+
+## Risk notes
+
+One liquidation scores the entry at the floor, so leverage stays far below
+the 5x cap: gross exposure is at most 90% of equity, net at most 75%, and a
+single asset at most 22%, with each opening clip at most 24% of equity. The
+drawdown guard halves targets at -2.5% from peak equity and flattens with a
+12-hour cooldown at -4%. Funding is treated as a small carry tilt against
+crowded longs. The bot runs under a supervisor that restarts it after a
+crash, and its order counter and peak equity persist in a state file outside
+the repository so tags stay monotonic across restarts.
